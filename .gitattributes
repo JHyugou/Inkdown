@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.exe binary
+*.msi binary
+*.zip binary
+inkdown-showcase/assets/trial.js linguist-generated=true -diff

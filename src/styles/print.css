@@ -1,0 +1,144 @@
+/* ============================================================
+   Export / print layout
+   ------------------------------------------------------------
+   html[data-export] is set while a PDF is being rendered from the
+   window. The same rules are repeated under @media print for the
+   browser print fallback.
+   ============================================================ */
+
+html[data-export],
+html[data-export] body {
+  height: auto !important;
+  overflow: visible !important;
+  background: #fff;
+}
+
+html[data-export] pre[data-yaml],
+html[data-export] .source-pane,
+html[data-export] .split-divider,
+html[data-export] .mermaid-head,
+html[data-export] .mermaid-source-wrap,
+html[data-export] .code-tools,
+html[data-export] .chrome,
+html[data-export] .statusbar,
+html[data-export] .outline,
+html[data-export] .tablebar,
+html[data-export] .toasts,
+html[data-export] .tooltip,
+html[data-export] .popover,
+html[data-export] .modal-backdrop,
+html[data-export] .paper-head {
+  display: none !important;
+}
+
+html[data-export] .app,
+html[data-export] .workspace,
+html[data-export] .stage,
+html[data-export] .scroll {
+  position: static;
+  display: block;
+  height: auto;
+  overflow: visible;
+  padding: 0;
+}
+
+html[data-export] .paper {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+}
+
+html[data-export] .paper::before,
+html[data-export] .paper::after {
+  display: none;
+}
+
+html[data-export] .tiptap-content {
+  min-height: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html[data-export] .tiptap-content p.is-editor-empty::before {
+  content: none;
+}
+
+@media print {
+  .source-pane, .split-divider, .mermaid-head, .mermaid-source-wrap, .code-tools, pre[data-yaml] { display: none !important; }
+  .find-hit { background: none !important; color: inherit !important; outline: 0 !important; }
+  .app[data-mode] .stage .scroll { display: block !important; width: auto !important; padding: 0 !important; }
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+    background: #fff;
+  }
+
+  .chrome,
+  .statusbar,
+  .outline,
+  .tablebar,
+  .toasts,
+  .tooltip,
+  .popover,
+  .modal-backdrop,
+  .paper-head {
+    display: none !important;
+  }
+
+  .app,
+  .workspace,
+  .stage,
+  .scroll {
+    position: static;
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .paper {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .paper::before,
+  .paper::after {
+    display: none;
+  }
+
+  .tiptap-content {
+    min-height: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .mermaid-node,
+  pre,
+  blockquote,
+  table {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
+
+html[data-export] .app[data-mode] .stage .scroll {
+  display: block !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+html[data-export] .find-hit { background: none !important; color: inherit !important; outline: 0 !important; }
+html[data-export] .mermaid-body { display: block !important; }

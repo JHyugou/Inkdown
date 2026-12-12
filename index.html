@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-family="flat" data-scheme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkdown</title>
+    <script>
+      // Apply the stored theme and preferences before first paint (no flash).
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = JSON.parse(localStorage.getItem('mdreader.theme.v2') || 'null');
+          root.dataset.family = theme && /^(flat|news|swiss)$/.test(theme.family) ? theme.family : 'flat';
+          root.dataset.scheme = theme && /^(light|dark)$/.test(theme.scheme) ? theme.scheme : 'light';
+        } catch (error) {
+          root.dataset.family = 'flat';
+          root.dataset.scheme = 'light';
+        }
+        try {
+          var prefs = JSON.parse(localStorage.getItem('mdreader.prefs.v2') || '{}');
+          if (typeof prefs.zoom === 'number') root.style.setProperty('--zoom', String(prefs.zoom));
+          if (['auto', 'left', 'center'].indexOf(prefs.align) >= 0) root.dataset.align = prefs.align;
+          if (['auto', 'narrow', 'medium', 'wide', 'full'].indexOf(prefs.width) >= 0) root.dataset.width = prefs.width;
+          root.dataset.motion = prefs.motion === false ? 'reduced' : 'full';
+        } catch (error) {
+          root.dataset.motion = 'full';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app" class="app"></div>
+    <div id="layer-popovers" class="layer"></div>
+    <div id="layer-modals" class="layer"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <noscript>需要启用 JavaScript 才能运行 Inkdown。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

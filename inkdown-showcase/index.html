@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN" data-family="flat" data-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <title>Inkdown · 本地 Markdown 编辑器</title>
+  <meta name="description" content="在 Windows 本地写 Markdown。随心切换扁平、新闻和瑞士风格，直接编辑、双栏预览或专注源码，写好就能导出 HTML 和 PDF。">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/flat-light.png" as="image">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./main.js" defer></script>
+  <script src="./assets/trial.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#try">跳到在线试写</a>
+  <div id="top"></div>
+  <header id="header">
+    <div class="nav-shell wrap">
+      <a class="brand" href="#top" aria-label="Inkdown 首页"><img src="./assets/mark.svg" alt="" width="40" height="40">Inkdown</a>
+      <nav id="menu" aria-label="主导航">
+        <a href="#themes">外观主题</a>
+        <a href="#try">在线试写</a>
+        <a href="#features">功能亮点</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-end">
+        <a class="repo" data-repo href="https://github.com/JHyugou/Inkdown"><i data-i="github"></i><span>GitHub</span><i data-i="upRight"></i></a>
+        <button class="nav-download" data-open="download"><i data-i="download"></i>下载</button>
+        <button id="menu-toggle" class="square" aria-label="打开导航" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <main>
+    <section class="opening" aria-label="Inkdown 介绍">
+      <div class="hero wrap">
+        <div class="art" aria-hidden="true">
+          <div class="left-flight">
+            <svg class="plane-trail" viewBox="0 0 372 188"><path pathLength="1" d="M-3 153C71 43 194 56 149 126C101 190 71 60 287 36"/></svg>
+            <img class="paper drawing" alt="" width="218" height="224" src="./assets/paper.svg">
+            <svg class="asterisk" viewBox="0 0 40 40"><path d="M21 1 19 39M1 19 39 21M7 33 34 7M7 6 34 34"/></svg>
+          </div>
+          <div class="right-flight">
+            <svg class="ink-trail" viewBox="0 0 279 106"><path pathLength="1" d="M269 66C219 57 156 122 149 79C145 49 261 61 217 82C160 108 10 104 61 43"/></svg>
+            <img class="pen drawing" alt="" width="296" height="246" src="./assets/pen.svg">
+          </div>
+          <svg class="star" viewBox="0 0 52 56"><path d="M26 3C25 19 19 25 3 28 20 31 24 35 26 53 29 36 32 30 49 28 33 25 29 19 26 3Z"/></svg>
+        </div>
+        <button class="version enter" data-open="release"><b><span class="pulse"></span><span data-version>v0.2.0</span></b><span>查看更新</span><i data-i="right"></i></button>
+        <h1 aria-label="写作，自有风格"><span class="headline">写作<span class="comma">，</span></span><em class="headline">自有风格<svg viewBox="0 0 442 36" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 26Q182 -1 430 14Q257 12 128 29"/></svg></em></h1>
+        <p class="lead enter">本地优先的 Markdown 编辑器，<span>在可视化、双栏和源码之间自由切换。</span></p>
+        <div class="hero-actions enter">
+          <button class="action primary" data-open="download"><i data-i="windows"></i>下载 Windows 版</button>
+          <a href="#try" class="action secondary"><i data-i="play"></i>在线试写</a>
+        </div>
+      </div>
+      <section class="gallery wrap" id="themes" aria-label="外观主题">
+        <div class="switchboard">
+          <div class="switch-group">
+            <div class="families" role="group" aria-label="切换编辑器和页面主题">
+              <div class="slider"></div>
+              <button data-style="flat" aria-pressed="true"><i data-i="flat"></i>扁平</button>
+              <button data-style="news" aria-pressed="false"><i data-i="news"></i>新闻</button>
+              <button data-style="swiss" aria-pressed="false"><i data-i="swiss"></i>瑞士</button>
+            </div>
+            <div class="switch-hint" aria-hidden="true">
+              <svg viewBox="0 0 88 35"><path d="M85 8Q32 48 5 10m1 18L3 9l19 -2"/></svg>试试切换风格
+            </div>
+          </div>
+          <div class="gallery-tools">
+            <button class="square compare" aria-label="拖动对比相邻两种主题" title="拖动对比相邻两种主题" aria-pressed="false"><i data-i="compare"></i><span>对比</span></button>
+            <div class="lights" role="group" aria-label="外观明暗">
+              <button data-light="light" aria-label="亮色" title="亮色" aria-pressed="true"><i data-i="sun"></i></button>
+              <button data-light="dark" aria-label="暗色" title="暗色" aria-pressed="false"><i data-i="moon"></i></button>
+            </div>
+            <button class="square expand" data-zoom aria-label="放大预览" title="放大预览"><i data-i="expand"></i></button>
+          </div>
+        </div>
+        <div class="case-wrap">
+          <button class="showcase" data-zoom aria-label="在大图中查看当前主题">
+            <img src="./assets/flat-light.png" id="screen" alt="Inkdown 扁平亮色主题中的《海风手记》，包含目录、灯塔插画与引文。" width="1800" height="1026" fetchpriority="high">
+          </button>
+          <div class="comparison" hidden>
+            <img class="other" alt="" width="1800" height="1026">
+            <div class="split-line"><i data-i="move"></i></div>
+            <span class="before-tag"></span><span class="after-tag"></span>
+            <input type="range" min="4" max="96" value="50" aria-label="拖动以比较两种风格">
+          </div>
+          <div class="zoom-tip" aria-hidden="true"><i data-i="zoomIn"></i>放大查看</div>
+        </div>
+        <div class="caption">
+          <div aria-live="polite"><b id="family-title">扁平</b><span id="description">明快色块、圆角与硬阴影，给每天的记录添点趣味。</span></div>
+          <div class="pager"><button data-step="-1" aria-label="上一个主题"><i data-i="left"></i></button><span><strong id="num">01</strong> / 03</span><button data-step="1" aria-label="下一个主题"><i data-i="right"></i></button></div>
+        </div>
+      </section>
+    </section>
+    <section class="try-section" id="try">
+      <div class="wrap trial-layout">
+        <div class="mode-copy" data-reveal>
+          <div class="eyebrow"><i data-i="pen"></i> 在线试写</div>
+          <h2>一份文稿，<br>三种<span class="marked">写法<svg class="ticks" viewBox="0 0 48 42" aria-hidden="true"><path d="M5 21 11 2M16 27 35 8M22 38 45 32"/></svg></span></h2>
+          <div class="mode-choices" role="group" aria-label="试写区模式">
+            <button data-mode="rich" aria-pressed="false"><i data-i="pen"></i><b>可视化编辑</b><i data-i="right"></i><span>直接写正文，选中文字加粗，点一下就能勾选任务。</span></button>
+            <button data-mode="split" aria-pressed="true"><i data-i="split"></i><b>双栏预览</b><i data-i="right"></i><span>修改左边的 Markdown，在右边即时查看排版。</span></button>
+            <button data-mode="source" aria-pressed="false"><i data-i="code"></i><b>源码编辑</b><i data-i="right"></i><span>只看原文，把每一个标记、空行和缩进留在手中。</span></button>
+          </div>
+        </div>
+        <div class="pad-shell" data-reveal>
+          <div class="pad" data-view="split">
+            <div class="pad-header">
+              <span><i data-i="document"></i>海风手记.md</span>
+              <div>
+                <button aria-label="重置样稿" title="重置样稿" id="reset"><i data-i="reset"></i></button>
+                <button id="save"><i data-i="download"></i>下载 .md</button>
+              </div>
+            </div>
+            <div class="pad-toolbar" role="group" aria-label="试写格式">
+              <button data-tool="heading" title="标题" aria-label="标题"><i data-i="heading"></i></button>
+              <button data-tool="bold" title="粗体" aria-label="粗体"><i data-i="bold"></i></button>
+              <button data-tool="italic" title="斜体" aria-label="斜体"><i data-i="italic"></i></button>
+              <button data-tool="code" title="行内代码" aria-label="行内代码"><i data-i="code"></i></button>
+              <span></span>
+              <button data-tool="quote" title="引用" aria-label="引用"><i data-i="quote"></i></button>
+              <button data-tool="task" title="任务列表" aria-label="任务列表"><i data-i="check"></i></button>
+              <button data-tool="list" title="无序列表" aria-label="无序列表"><i data-i="list"></i></button>
+            </div>
+            <div class="panes">
+              <textarea id="source" aria-label="Markdown 试写源码" spellcheck="false" autocapitalize="off"># 海风手记
+
+海边的第一天，风里有**橘子汽水**的味道。
+
+> 给未来的自己寄一张明信片。
+
+## 明日计划
+
+- [x] 沿海岸线散步
+- [ ] 拍下灯塔的日落
+- [ ] 写完那封信</textarea>
+              <div id="rich" class="prose"></div>
+            </div>
+            <div class="pad-footer"><span><i data-i="lock"></i>仅在当前页面试写</span><span id="count"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="features wrap" id="features">
+      <div class="feature-head" data-reveal>
+        <div class="eyebrow"><i data-i="spark"></i> 功能亮点</div>
+        <h2>从落笔到<span class="marked">交稿</span></h2>
+        <p>翻资料、改长文、画流程、发成稿。少切几个工具，多留点心思给文字。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature find-card" data-reveal>
+          <div class="f-text"><h3>回到刚才那一行</h3><p>多标签保留各自的编辑位置。用 <kbd>Ctrl</kbd> + <kbd>P</kbd> 输入 @ 和标题，就能跳到想看的那一节。</p></div>
+          <div class="f-art search-art" aria-hidden="true">
+            <div class="floating-sheet"><div>海风手记.md</div><i></i><i></i><i></i></div>
+            <div class="finder">
+              <div><i data-i="search"></i><span>@<b>灯塔</b></span><kbd>↵</kbd></div>
+              <div><i data-i="heading"></i>灯塔与晚风 <i data-i="right"></i></div>
+              <div><i data-i="heading"></i>沿着海岸线</div>
+            </div>
+          </div>
+        </article>
+        <article class="feature science-card" data-reveal>
+          <div class="f-text"><h3>用文字画一张图</h3><p>在正文里编辑 Mermaid 图表、预览数学公式，代码块支持语法高亮和一键复制。</p></div>
+          <div class="f-art chart-art" aria-hidden="true">
+            <svg viewBox="0 0 400 155" fill="none">
+              <g stroke="currentColor" stroke-width="2.4"><path d="M85 76H133M215 76H248Q264 76 264 59V49Q264 32 282 32H306M264 60V105Q264 122 282 122H306"/>
+                <path d="m125 70 8 6-8 6m173-56 8 6-8 6m-8 78 8 6-8 6"/></g>
+              <g fill="var(--sun)"><circle r="6"><animateMotion dur="3s" repeatCount="indefinite" path="M84 76H245Q264 76 264 57V49Q264 32 283 32H306"/></circle>
+              <circle r="5"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M84 76H245Q264 76 264 95V105Q264 122 283 122H306"/></circle></g>
+              <g stroke="currentColor" stroke-width="2.5"><rect x="6" y="53" width="80" height="46" rx="23" fill="var(--sun)"/><path d="M178 26 223 76 178 126 133 76Z" fill="var(--panel)"/><rect x="307" y="10" width="82" height="44" rx="5" fill="var(--panel)"/><rect x="307" y="100" width="82" height="44" rx="5" fill="var(--panel)"/></g>
+              <g text-anchor="middle" font-size="16" font-weight="700" fill="currentColor"><text x="46" y="82" fill="#16171b">想法</text><text x="178" y="82">整理</text><text x="348" y="38">笔记</text><text x="348" y="128">文章</text></g>
+            </svg>
+          </div>
+        </article>
+        <article class="feature draft-card" data-reveal>
+          <div class="f-text"><h3>让草稿留在本机</h3><p>异常退出后，把本地草稿恢复成副本。文件被其他程序修改时，保存前会提醒你。</p></div>
+          <div class="f-art draft-art" aria-hidden="true">
+            <span class="halo"></span><span class="halo"></span><span class="halo"></span>
+            <div class="sheet-mini"><i></i><i></i><i></i></div>
+            <svg viewBox="0 0 96 104"><path d="M48 5 90 20V50Q89 79 48 99Q7 79 6 50V20Z" stroke="#13151b" stroke-width="4.6" fill="#66dfa6"/><path class="draw-check" pathLength="1" d="m28 49 14 14 26-30" fill="none" stroke="#13151b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </article>
+        <article class="feature export-card" data-reveal>
+          <div class="f-text"><h3>原稿留下，成稿发出去</h3><p>导出适合打印的 PDF，或把公式字体、图表和已读取的本地图片一起装进 HTML。收件人用浏览器就能读。</p></div>
+          <div class="f-art files-art" aria-hidden="true">
+            <div class="format"><i data-i="fileCode"></i>HTML</div>
+            <div class="format"><i data-i="fileType"></i>MD</div>
+            <div class="format"><i data-i="fileText"></i>PDF</div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="faq" class="wrap faq">
+      <div class="question-title" data-reveal><div class="eyebrow"><i data-i="help"></i> 常见问题</div><h2>你可能<br>想<span class="marked">知道的</span></h2></div>
+      <div class="questions" data-reveal>
+        <details><summary>安装后可以离线使用吗？</summary><div><p>可以。无需注册账号，直接打开电脑里的 .md 文件就能写。编辑和保存本地文档不需要网络，引用外部网址的图片仍需联网加载。</p></div></details>
+        <details><summary>三种主题和三种编辑模式怎么搭配？</summary><div><p>扁平、新闻和瑞士各有亮色、暗色，都可以搭配可视化编辑、双栏预览或源码编辑。桌面版还能调节正文列宽、对齐和 80% 至 150% 的缩放。按 Ctrl + Shift + F 进入专注模式。</p></div></details>
+        <details><summary>会改变原来的 Markdown 格式吗？</summary><div><p>单纯切换视图会保留原文。可视化编辑后，空行、列表符号等可能会被规范化。如果文档依赖原始 HTML、特殊语法或严格缩进，建议使用源码或双栏编辑。</p></div></details>
+        <details><summary>本地草稿和自动保存有什么区别？</summary><div><p>草稿默认开启，短暂停笔后会在本机保留一份未保存的内容。草稿用于意外恢复，成功保存或主动放弃后会清理。自动保存默认关闭，开启后会在停笔约 2.5 秒后写回已有文件，未命名的文档仍需先选位置。</p></div></details>
+        <details><summary>下载哪个安装包？</summary><div><p>当前提供 Windows x64 版本。一般选择 EXE 即可，需要 MSI 部署时可以选择另一种格式。两种安装包任选一个。<button class="text-link" data-open="download">查看安装包 <i data-i="upRight"></i></button></p></div></details>
+      </div>
+    </section>
+    <section class="close-section" aria-label="下载 Inkdown">
+      <div class="wrap close-inner" data-reveal>
+        <div class="closing-art" aria-hidden="true"><img class="end-page" src="./assets/paper.svg" width="218" height="224" alt=""><img class="end-pen" src="./assets/pen.svg" width="296" height="246" alt=""></div>
+        <h2>下一篇，从这里开始。</h2>
+        <p>Inkdown <span data-version>v0.2.0</span> · Windows x64</p>
+        <button class="action closing" data-open="download"><i data-i="windows"></i>下载 Windows 版</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="./assets/mark.svg" alt="" width="34" height="34">Inkdown</a>
+    <div class="footer-actions">
+      <button id="motion" aria-pressed="true" title="切换动效"><i data-i="motion"></i><span>动效开启</span></button>
+      <button data-open="release">更新日志</button>
+      <a class="repo" data-repo href="https://github.com/JHyugou/Inkdown"><i data-i="github"></i>GitHub<i data-i="upRight"></i></a>
+    </div>
+    <a class="square back" href="#top" aria-label="返回顶部"><i data-i="up"></i></a>
+  </footer>
+  <dialog id="download" class="sheet" aria-labelledby="dl-title">
+    <button class="dismiss" aria-label="关闭" data-close><i data-i="x"></i></button>
+    <span class="stamp"><i data-i="windows"></i></span>
+    <h2 id="dl-title">下载 Inkdown</h2>
+    <p><span data-version>v0.2.0</span> · Windows x64</p>
+    <a data-file="exe" download><span><b>Windows 安装程序</b><small>EXE · 4.37 MiB</small></span><em>推荐</em><i data-i="download"></i></a>
+    <a data-file="msi" download><span><b>MSI 安装包</b><small>MSI · 5.09 MiB</small></span><i data-i="download"></i></a>
+  </dialog>
+  <dialog class="sheet" id="repository" aria-labelledby="repo-title">
+    <button class="dismiss" aria-label="关闭" data-close><i data-i="x"></i></button>
+    <span class="stamp github"><i data-i="github"></i></span>
+    <h2 id="repo-title">GitHub 仓库筹备中</h2>
+    <p>Inkdown 的代码仓库还未公开。仓库上线后，就能从这里前往 GitHub 查看源码和分享项目。</p>
+    <button class="action primary" data-close>知道了</button>
+  </dialog>
+  <dialog class="sheet" id="release" aria-labelledby="log-title">
+    <button class="dismiss" aria-label="关闭" data-close><i data-i="x"></i></button>
+    <span class="stamp"><i data-i="spark"></i></span>
+    <h2 id="log-title"><span data-version>v0.2.0</span> 更新日志</h2>
+    <ul>
+      <li>多标签工作区保留每份文稿的编辑位置。</li><li>新增源码编辑、双栏同步预览与跳转到指定行。</li><li>支持查找替换、命令面板与标题导航。</li><li>可恢复本地草稿，保存时检查外部修改。</li><li>改进 Markdown 表格、文档头和图文导出。</li>
+    </ul>
+    <button class="action primary" data-open="download"><i data-i="download"></i>选择安装包</button>
+  </dialog>
+  <dialog id="viewer" aria-label="大图浏览">
+    <div class="viewer-bar"><div id="viewer-switch"></div><div id="viewer-compare"></div><div id="viewer-light"></div><button class="square" id="magnify" aria-label="查看原始尺寸"><i data-i="zoomIn"></i></button><button class="square" data-close aria-label="关闭"><i data-i="x"></i></button></div>
+    <div class="viewer-scroll"><div class="original"><img id="large-screen" alt="" width="1800" height="1026"></div></div>
+  </dialog>
+  <dialog class="sheet" id="confirm" aria-labelledby="reset-title">
+    <button class="dismiss" data-close aria-label="关闭"><i data-i="x"></i></button>
+    <h2 id="reset-title">恢复示例文稿？</h2>
+    <p>本页的试写内容会被替换。想要留存文字，可以先下载 .md 文件。</p>
+    <div class="confirm-actions"><button class="action secondary" data-close>取消</button><button class="action primary" id="reset-ok">恢复样稿</button></div>
+  </dialog>
+</body>
+</html>

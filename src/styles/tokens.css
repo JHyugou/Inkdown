@@ -1,0 +1,407 @@
+/* ============================================================
+   Design tokens
+   ------------------------------------------------------------
+   Three theme families × two schemes:
+     data-family = flat | news | swiss
+     data-scheme = light | dark
+   Both attributes live on <html>. Family sets shape / type /
+   motion; family+scheme sets colour.
+
+   Appearance settings add two more attributes on <html>:
+     data-align = auto | left | center
+     data-width = auto | narrow | medium | wide | full
+   ============================================================ */
+
+:root {
+  /* layout metrics */
+  --titlebar-h: 40px;
+  --toolbar-h: 48px;
+  --statusbar-h: 30px;
+  --outline-w: 252px;
+
+  /* motion defaults (each family retunes these) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
+
+  --font-mono: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas,
+    "Noto Sans Mono CJK SC", monospace;
+
+  /* user preferences */
+  --zoom: 1;
+}
+
+/* ---------- FLAT ------------------------------------------------ */
+/* Ink outlines, hard offset shadows, colour blocks, small radii. */
+[data-family="flat"] {
+  --font-ui: "Inter", "Segoe UI Variable Text", "Segoe UI", "PingFang SC",
+    "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui,
+    sans-serif;
+  --font-editor: var(--font-ui);
+  --font-display: var(--font-ui);
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --bw: 1px;
+  --bw-strong: 2px;
+  --shadow-pop: 6px 6px 0 var(--hard);
+
+  --editor-size: 16px;
+  --editor-lh: 1.78;
+  --paper-w: 800px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 460ms;
+}
+
+[data-family="flat"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #f5f3ec;
+  --surface: #ffffff;
+  --surface-2: #efede5;
+  --surface-3: #e3e0d6;
+  --paper: #f5f3ec;
+  --paper-border: transparent;
+  --border: #d6d2c6;
+  --border-strong: #17171c;
+  --hard: #17171c;
+  --text: #17171c;
+  --text-2: #55555f;
+  --text-3: #8b8b95;
+  --accent: #2f5bff;
+  --accent-fg: #ffffff;
+  --accent-soft: #dfe6ff;
+  --accent-2: #ff5a3c;
+  --accent-3: #12b886;
+  --accent-4: #ffb400;
+  --accent-5: #7b4dff;
+  --danger: #e0352b;
+  --danger-soft: #ffe1dc;
+  --success: #12b886;
+  --selection: #cfd9ff;
+  --caret: #2f5bff;
+  --scrollbar: #c9c5b8;
+  --scrollbar-hover: #17171c;
+  --backdrop: rgba(23, 23, 28, 0.5);
+  --code-bg: #ffe9a8;
+  --code-fg: #17171c;
+  --pre-bg: #17171c;
+  --pre-fg: #f5f3ec;
+  --pre-border: #17171c;
+  --quote-bg: #ffffff;
+  --quote-fg: #17171c;
+  --table-border: #17171c;
+  --table-head-bg: #ffe9a8;
+  --mark-bg: #ffd84d;
+  --mark-fg: #17171c;
+  --hl-comment: #8b8b95;
+  --hl-keyword: #b79bff;
+  --hl-string: #5fe0b0;
+  --hl-number: #ffcf5c;
+  --hl-title: #7fb0ff;
+  --hl-builtin: #ff9a85;
+  --hl-deletion: #ff8a80;
+}
+
+[data-family="flat"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #131318;
+  --surface: #1b1b23;
+  --surface-2: #24242e;
+  --surface-3: #30303c;
+  --paper: #131318;
+  --paper-border: transparent;
+  --border: #34343f;
+  --border-strong: #eceae2;
+  --hard: #050508;
+  --text: #f1efe8;
+  --text-2: #b4b2aa;
+  --text-3: #7f7d76;
+  --accent: #5c7dff;
+  --accent-fg: #0d0d12;
+  --accent-soft: #232a4d;
+  --accent-2: #ff7a5c;
+  --accent-3: #2fd39b;
+  --accent-4: #ffc93d;
+  --accent-5: #9a74ff;
+  --danger: #ff6b5e;
+  --danger-soft: #3d1f1c;
+  --success: #2fd39b;
+  --selection: #2c3a78;
+  --caret: #5c7dff;
+  --scrollbar: #3a3a46;
+  --scrollbar-hover: #eceae2;
+  --backdrop: rgba(5, 5, 8, 0.66);
+  --code-bg: #3d3410;
+  --code-fg: #ffe9a8;
+  --pre-bg: #0a0a0e;
+  --pre-fg: #f1efe8;
+  --pre-border: #eceae2;
+  --quote-bg: #1b1b23;
+  --quote-fg: #f1efe8;
+  --table-border: #eceae2;
+  --table-head-bg: #3d3410;
+  --mark-bg: #ffc93d;
+  --mark-fg: #131318;
+  --hl-comment: #7f7d76;
+  --hl-keyword: #b79bff;
+  --hl-string: #5fe0b0;
+  --hl-number: #ffcf5c;
+  --hl-title: #7fb0ff;
+  --hl-builtin: #ff9a85;
+  --hl-deletion: #ff8a80;
+}
+
+/* ---------- NEWS ------------------------------------------------ */
+[data-family="news"] {
+  --font-ui: Georgia, "Times New Roman", "Noto Serif SC",
+    "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-editor: var(--font-ui);
+  --font-display: var(--font-ui);
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
+  --bw: 1px;
+  --bw-strong: 3px;
+  --shadow-pop: none;
+
+  --editor-size: 17px;
+  --editor-lh: 1.86;
+  --paper-w: 740px;
+
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-spring: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+}
+
+[data-family="news"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #f3eee2;
+  --surface: #f6f1e6;
+  --surface-2: #ebe5d7;
+  --surface-3: #dfd7c6;
+  --paper: #f3eee2;
+  --paper-border: transparent;
+  --border: #cfc6b3;
+  --border-strong: #1b1a17;
+  --text: #1b1a17;
+  --text-2: #57514a;
+  --text-3: #8a8375;
+  --accent: #a3241b;
+  --accent-fg: #fff7ee;
+  --accent-soft: #f1dcd6;
+  --accent-2: #a3241b;
+  --accent-3: #3d6a4e;
+  --accent-4: #7a5a1e;
+  --accent-5: #1b1a17;
+  --danger: #a3241b;
+  --danger-soft: #f1dcd6;
+  --success: #3d6a4e;
+  --selection: #e7c6be;
+  --caret: #a3241b;
+  --scrollbar: #c6bca7;
+  --scrollbar-hover: #9f957f;
+  --backdrop: rgba(27, 26, 23, 0.5);
+  --code-bg: #ebe5d6;
+  --code-fg: #8a2f1f;
+  --pre-bg: #f0eadc;
+  --pre-fg: #1b1a17;
+  --pre-border: #1b1a17;
+  --quote-bg: transparent;
+  --quote-fg: #57514a;
+  --table-border: #1b1a17;
+  --table-head-bg: transparent;
+  --mark-bg: #f3d98b;
+  --mark-fg: #1b1a17;
+  --hl-comment: #8a8375;
+  --hl-keyword: #a3241b;
+  --hl-string: #3d6a4e;
+  --hl-number: #7a5a1e;
+  --hl-title: #1b1a17;
+  --hl-builtin: #57514a;
+  --hl-deletion: #a3241b;
+}
+
+[data-family="news"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #141210;
+  --surface: #191715;
+  --surface-2: #221f1c;
+  --surface-3: #2c2824;
+  --paper: #141210;
+  --paper-border: transparent;
+  --border: #322d27;
+  --border-strong: #e7e0d3;
+  --text: #ece5d8;
+  --text-2: #b2a998;
+  --text-3: #7e7668;
+  --accent: #e05a4f;
+  --accent-fg: #1a0d0b;
+  --accent-soft: #3a211d;
+  --accent-2: #e05a4f;
+  --accent-3: #72a886;
+  --accent-4: #d9b66e;
+  --accent-5: #ece5d8;
+  --danger: #e05a4f;
+  --danger-soft: #3a211d;
+  --success: #72a886;
+  --selection: #5a2a25;
+  --caret: #e05a4f;
+  --scrollbar: #3a342d;
+  --scrollbar-hover: #5a5248;
+  --backdrop: rgba(0, 0, 0, 0.64);
+  --code-bg: #2a2621;
+  --code-fg: #eba593;
+  --pre-bg: #131110;
+  --pre-fg: #ece5d8;
+  --pre-border: #4a433a;
+  --quote-bg: transparent;
+  --quote-fg: #b2a998;
+  --table-border: #e7e0d3;
+  --table-head-bg: transparent;
+  --mark-bg: #c9a23f;
+  --mark-fg: #181614;
+  --hl-comment: #7e7668;
+  --hl-keyword: #ee7a70;
+  --hl-string: #8fbf9d;
+  --hl-number: #d9b66e;
+  --hl-title: #ece5d8;
+  --hl-builtin: #b2a998;
+  --hl-deletion: #ee7a70;
+}
+
+/* ---------- SWISS ----------------------------------------------- */
+[data-family="swiss"] {
+  --font-ui: "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-editor: var(--font-ui);
+  --font-display: var(--font-ui);
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
+  --bw: 1px;
+  --bw-strong: 4px;
+  --shadow-pop: none;
+
+  --editor-size: 16px;
+  --editor-lh: 1.62;
+  --paper-w: 760px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 110ms;
+  --dur-2: 180ms;
+  --dur-3: 300ms;
+}
+
+[data-family="swiss"][data-scheme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f3f3;
+  --surface-3: #e6e6e6;
+  --paper: #ffffff;
+  --paper-border: transparent;
+  --border: #d9d9d9;
+  --border-strong: #0a0a0a;
+  --text: #0a0a0a;
+  --text-2: #4a4a4a;
+  --text-3: #8a8a8a;
+  --accent: #e4002b;
+  --accent-fg: #ffffff;
+  --accent-soft: #fbe3e8;
+  --accent-2: #e4002b;
+  --accent-3: #0a0a0a;
+  --accent-4: #0a0a0a;
+  --accent-5: #0a0a0a;
+  --danger: #e4002b;
+  --danger-soft: #fbe3e8;
+  --success: #0a0a0a;
+  --selection: #ffd6de;
+  --caret: #e4002b;
+  --scrollbar: #c4c4c4;
+  --scrollbar-hover: #0a0a0a;
+  --backdrop: rgba(10, 10, 10, 0.55);
+  --code-bg: #f0f0f0;
+  --code-fg: #0a0a0a;
+  --pre-bg: #f3f3f3;
+  --pre-fg: #0a0a0a;
+  --pre-border: transparent;
+  --quote-bg: transparent;
+  --quote-fg: #4a4a4a;
+  --table-border: #0a0a0a;
+  --table-head-bg: transparent;
+  --mark-bg: #0a0a0a;
+  --mark-fg: #ffffff;
+  --hl-comment: #8a8a8a;
+  --hl-keyword: #e4002b;
+  --hl-string: #4a4a4a;
+  --hl-number: #4a4a4a;
+  --hl-title: #0a0a0a;
+  --hl-builtin: #6e6e6e;
+  --hl-deletion: #8a8a8a;
+}
+
+[data-family="swiss"][data-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-2: #161616;
+  --surface-3: #222222;
+  --paper: #0a0a0a;
+  --paper-border: transparent;
+  --border: #2c2c2c;
+  --border-strong: #f4f4f4;
+  --text: #f4f4f4;
+  --text-2: #b4b4b4;
+  --text-3: #787878;
+  --accent: #ff3b4e;
+  --accent-fg: #0a0a0a;
+  --accent-soft: #3a0e14;
+  --accent-2: #ff3b4e;
+  --accent-3: #f4f4f4;
+  --accent-4: #f4f4f4;
+  --accent-5: #f4f4f4;
+  --danger: #ff3b4e;
+  --danger-soft: #3a0e14;
+  --success: #f4f4f4;
+  --selection: #5e1320;
+  --caret: #ff3b4e;
+  --scrollbar: #3a3a3a;
+  --scrollbar-hover: #f4f4f4;
+  --backdrop: rgba(0, 0, 0, 0.72);
+  --code-bg: #1a1a1a;
+  --code-fg: #f4f4f4;
+  --pre-bg: #141414;
+  --pre-fg: #f4f4f4;
+  --pre-border: transparent;
+  --quote-bg: transparent;
+  --quote-fg: #b4b4b4;
+  --table-border: #f4f4f4;
+  --table-head-bg: transparent;
+  --mark-bg: #f4f4f4;
+  --mark-fg: #0a0a0a;
+  --hl-comment: #787878;
+  --hl-keyword: #ff3b4e;
+  --hl-string: #b4b4b4;
+  --hl-number: #b4b4b4;
+  --hl-title: #ffffff;
+  --hl-builtin: #9a9a9a;
+  --hl-deletion: #787878;
+}

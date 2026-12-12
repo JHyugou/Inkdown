@@ -1,0 +1,701 @@
+/* ============================================================
+   Application shell
+   ============================================================ */
+
+.app {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Chrome: title bar + masthead + toolbar ---------- */
+
+.chrome {
+  position: relative;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: var(--bw) solid var(--border);
+  container-type: inline-size;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--titlebar-h);
+  padding-left: 12px;
+}
+
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+
+.brand-mark .ico {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.9;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.doc-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 46%;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.doc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-dirty {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+
+.doc-dirty.is-on {
+  transform: scale(1);
+}
+
+.titlebar-spacer {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 8px;
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease-spring);
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.win-controls {
+  display: flex;
+  align-self: stretch;
+  flex: none;
+}
+
+.no-window .win-controls {
+  display: none;
+}
+
+.win-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  color: var(--text-2);
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.win-btn .ico {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.6;
+}
+
+.win-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.win-close:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* News dateline strip; other families hide it (see themes.css). */
+.masthead {
+  display: none;
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--toolbar-h);
+  padding: 0 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  transition:
+    height var(--dur-2) var(--ease),
+    opacity var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+
+.toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  --g: var(--accent);
+  --g-fg: var(--accent-fg);
+  --g-soft: var(--accent-soft);
+}
+
+.tool-sep {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 5px;
+  background: var(--border);
+}
+
+.tool-spacer {
+  flex: 1 1 auto;
+  min-width: 6px;
+}
+
+.tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease-spring);
+}
+
+.tool:hover {
+  color: var(--g);
+}
+
+.tool:active {
+  transform: scale(0.9);
+}
+
+.tool:disabled {
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/* Animated background: tints on hover, fills when the toggle is on. */
+.tool-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--g-soft);
+  opacity: 0;
+  transform: scale(0.55);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-1) var(--ease),
+    transform var(--dur-2) var(--ease-spring),
+    background-color var(--dur-1) var(--ease);
+}
+
+.tool:hover .tool-bg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tool.is-active {
+  color: var(--g-fg);
+}
+
+.tool.is-active .tool-bg {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--g);
+}
+
+.tool-ico,
+.tool-glyph,
+.tool-label,
+.tool-caret {
+  position: relative;
+  z-index: 1;
+}
+
+.tool-glyph {
+  font-family: var(--font-editor);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tool-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tool-caret .ico {
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+
+/* Sliding indicator for single-select groups (heading level). */
+.group-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: var(--iw, 32px);
+  height: var(--ih, 32px);
+  border-radius: var(--radius-sm);
+  background: var(--g);
+  opacity: 0;
+  transform: translate(var(--ix, 0px), var(--iy, 0px)) scale(0.5);
+  pointer-events: none;
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    width var(--dur-2) var(--ease-spring),
+    height var(--dur-2) var(--ease-spring),
+    opacity var(--dur-1) var(--ease);
+}
+
+.group-indicator.no-anim {
+  transition: none;
+}
+
+.tool-group.has-active .group-indicator {
+  opacity: 1;
+  transform: translate(var(--ix, 0px), var(--iy, 0px)) scale(1);
+}
+
+.tool-group.is-single .tool.is-active .tool-bg {
+  opacity: 0;
+}
+
+@container (max-width: 880px) {
+  .tool-label {
+    display: none;
+  }
+}
+
+/* ---------- Workspace: outline + stage ---------- */
+
+.workspace {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.outline {
+  flex: none;
+  width: var(--outline-w);
+  overflow: hidden;
+  background: var(--surface);
+  border-right: var(--bw) solid var(--border);
+  transition:
+    width var(--dur-2) var(--ease),
+    opacity var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease);
+}
+
+.outline.is-closed {
+  width: 0;
+  opacity: 0;
+  border-color: transparent;
+  pointer-events: none;
+}
+
+.outline-inner {
+  display: flex;
+  flex-direction: column;
+  width: var(--outline-w);
+  height: 100%;
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.outline.is-closed .outline-inner {
+  transform: translateX(-18px);
+}
+
+.outline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: 42px;
+  padding: 0 14px;
+}
+
+.outline-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.outline-title .ico {
+  width: 13px;
+  height: 13px;
+}
+
+.outline-count {
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.outline-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 8px 18px;
+}
+
+.outline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: left;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+.outline-item:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.outline-item:active {
+  transform: scale(0.985);
+}
+
+.outline-item.is-current {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.outline-item[data-level="1"] {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.outline-item[data-level="2"] {
+  padding-left: 20px;
+}
+
+.outline-item[data-level="3"] {
+  padding-left: 32px;
+}
+
+.outline-item[data-level="4"] {
+  padding-left: 44px;
+}
+
+.outline-item[data-level="5"] {
+  padding-left: 56px;
+}
+
+.outline-item[data-level="6"] {
+  padding-left: 68px;
+}
+
+.outline-num,
+.outline-leader {
+  display: none;
+}
+
+.outline-num {
+  flex: none;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
+.outline-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outline-empty {
+  margin: 0;
+  padding: 14px 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-3);
+}
+
+.outline-list.is-entering .outline-item {
+  animation: outline-in var(--dur-2) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 16ms);
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.scroll {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding: 28px 24px 20vh;
+}
+
+.paper {
+  position: relative;
+  width: min(100%, var(--paper-w));
+  margin: 0 auto;
+  padding: 44px 52px 72px;
+  background: var(--paper);
+  border: var(--bw) solid var(--paper-border);
+  border-radius: var(--radius-lg);
+  transition: width var(--dur-3) var(--ease);
+}
+
+.paper-head {
+  display: none;
+}
+
+/* ---------- Status bar ---------- */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--statusbar-h);
+  padding: 0 10px 0 12px;
+  overflow: hidden;
+  background: var(--surface);
+  border-top: var(--bw) solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  transition:
+    height var(--dur-2) var(--ease),
+    opacity var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease);
+}
+
+.st-left,
+.st-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.st-right {
+  flex: none;
+}
+
+.st-spacer {
+  flex: 1 1 auto;
+}
+
+.st-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.st-item b {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.st-item .ico {
+  width: 13px;
+  height: 13px;
+}
+
+.st-file {
+  min-width: 0;
+  max-width: 42%;
+}
+
+.st-file-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-sep {
+  flex: none;
+  width: 1px;
+  height: 12px;
+  margin: 0 3px;
+  background: var(--border);
+}
+
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease-spring);
+}
+
+.st-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.st-btn:active {
+  transform: scale(0.9);
+}
+
+.st-btn .ico {
+  width: 13px;
+  height: 13px;
+}
+
+.st-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.st-zoom-val-btn {
+  min-width: 48px;
+  font-weight: 600;
+}
+
+.st-theme {
+  padding: 0 8px;
+}
+
+@media (max-width: 860px) {
+  .st-hide-sm,
+  .st-hide-sm + .st-sep {
+    display: none;
+  }
+}
+
+/* ---------- Focus mode ---------- */
+
+.app.focus-mode .toolbar {
+  height: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.app.focus-mode .outline {
+  width: 0;
+  opacity: 0;
+  border-color: transparent;
+}
+
+.app.focus-mode .outline-inner {
+  transform: translateX(-18px);
+}
+
+.app.focus-mode .statusbar {
+  height: 0;
+  opacity: 0;
+  border-color: transparent;
+}
+
+.app.focus-mode .titlebar {
+  opacity: 0.3;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.app.focus-mode .titlebar:hover {
+  opacity: 1;
+}
+
+.app.focus-mode .scroll {
+  padding-top: 12vh;
+}
